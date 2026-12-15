@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klikin.id — Turn Clicks into Profit | Digital Marketing UMKM</title>
+    <meta name="description" content="Kami membantu UMKM & brand lokal membangun brand yang kuat dan meningkatkan penjualan melalui konten kreatif, riset tren, serta iklan digital yang tepat sasaran.">
+
+    <!-- Open Graph untuk Preview WhatsApp & Sosmed -->
+    <meta property="og:title" content="Klikin.id — Turn Clicks into Profit">
+    <meta property="og:description" content="Partner Digital Marketing UMKM & Brand Lokal. Konten kreatif, riset tren, dan iklan digital tepat sasaran.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#2563EB',
+                            blueDark: '#1D4ED8',
+                            dark: '#0F172A',
+                            orange: '#F97316',
+                            orangeHover: '#EA580C',
+                            teal: '#14B8A6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#F4F6F9] text-slate-800 antialiased selection:bg-brand-blue selection:text-white">
+
+    <!-- 1. NAVBAR -->
+    <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-lg border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-blue to-blue-700 flex items-center justify-center text-white font-extrabold text-lg shadow-sm group-hover:scale-105 transition">
+                        K
+                    </div>
+                    <span class="font-extrabold text-2xl tracking-tight text-brand-dark">
+                        Klikin<span class="text-brand-orange">.id</span>
+                    </span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#tentang" class="hover:text-brand-blue transition">Tentang</a>
+                    <a href="#alur-kerja" class="hover:text-brand-blue transition">Alur Kerja</a>
+                    <a href="#portofolio" class="hover:text-brand-blue transition">Contoh Karya</a>
+                    <a href="#paket" class="hover:text-brand-blue transition">Paket</a>
+                    <a href="#faq" class="hover:text-brand-blue transition">FAQ</a>
+                    <a href="#hubungi-kami" class="hover:text-brand-blue transition">Kontak</a>
+                </nav>
+
+                <!-- Tombol Kanan -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="chatWhatsApp('Halo Klikin.id, saya ingin konsultasi gratis untuk UMKM saya.')" class="px-5 py-2.5 rounded-full border border-slate-300 text-slate-800 hover:bg-slate-50 text-sm font-bold transition cursor-pointer">
+                        Konsultasi
+                    </button>
+                    <a href="#paket" class="px-5 py-2.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white text-sm font-bold shadow-sm shadow-blue-600/20 transition">
+                        Lihat Paket
+                    </a>
+                </div>
+
+                <!-- Tombol Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-2">
+            <a href="#tentang" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Tentang Kami</a>
+            <a href="#alur-kerja" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Alur Kerja</a>
+            <a href="#portofolio" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Contoh Karya</a>
+            <a href="#paket" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Paket Layanan</a>
+            <a href="#faq" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-50">FAQ</a>
+            <a href="#hubungi-kami" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-slate-50">Hubungi Kami</a>
+            <div class="pt-2 flex flex-col gap-2">
+                <button onclick="chatWhatsApp('Halo Klikin.id, saya ingin konsultasi gratis untuk UMKM saya.')" class="w-full py-2.5 rounded-full border border-slate-300 font-bold text-sm">
+                    Konsultasi Gratis
+                </button>
+                <a href="#paket" class="w-full py-2.5 rounded-full bg-brand-blue text-white font-bold text-sm text-center">
+                    Lihat Paket
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="bg-white soft-grid-bg pt-10 pb-14 lg:pt-14 lg:pb-16 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+                <!-- Kolom Kiri -->
+                <div class="lg:col-span-6">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-brand-blue text-xs font-bold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+                        Solusi Digital Marketing UMKM & Brand Lokal
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brand-dark tracking-tight leading-[1.08]">
+                        Turn Clicks<br>
+                        into <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-blue-500">Profit</span>
+                    </h1>
+
+                    <p class="mt-6 text-base text-slate-600 leading-relaxed max-w-lg">
+                        Kami membantu UMKM & brand lokal membangun brand yang kuat dan meningkatkan penjualan melalui konten kreatif, riset tren, serta iklan digital yang tepat sasaran.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap items-center gap-4">
+                        <a href="#paket" class="px-7 py-3.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition hover:-translate-y-0.5">
+                            Mulai Sekarang
+                        </a>
+                        <button onclick="chatWhatsApp('Halo Klikin.id, saya mau tanya detail paket & alur kerjanya.')" class="inline-flex items-center gap-2.5 px-4 py-3 text-sm font-bold text-slate-800 hover:text-brand-blue transition cursor-pointer">
+                            <span class="w-7 h-7 rounded-full border border-slate-800 flex items-center justify-center text-xs">▶</span>
+                            <span>Konsultasi Gratis</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-10 pt-6 flex items-center gap-8 sm:gap-12 border-t border-slate-200/70">
+                        <div>
+                            <p class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">3 Paket</p>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-snug">Basic, Intermediate<br>& Advanced</p>
+                        </div>
+                        <div class="h-10 w-px bg-slate-200"></div>
+                        <div>
+                            <p class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">Reels + Ads</p>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-snug">Konten kreatif &<br>iklan tertarget</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Visual Analitik -->
+                <div class="lg:col-span-6 relative">
+                    <div class="bg-[#F8FAFC]/95 backdrop-blur rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm relative overflow-hidden">
+                        <div class="grid grid-cols-12 gap-4 items-start">
+
+                            <!-- Kartu Fokus Kampanye -->
+                            <div class="col-span-5 bg-white rounded-2xl p-4 shadow-xs border border-slate-100 text-center hover:-translate-y-0.5 transition">
+                                <p class="text-[11px] font-semibold text-slate-400">Fokus Kampanye</p>
+                                <div class="mt-3 mx-auto w-20 h-20 rounded-full border-[7px] border-brand-blue border-r-brand-orange flex items-center justify-center">
+                                    <span class="text-base font-extrabold text-brand-dark">UMKM</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-3 leading-tight">Konten, Riset Tren & Iklan Lokal</p>
+                            </div>
+
+                            <!-- Kartu Target Pertumbuhan -->
+                            <div class="col-span-7 bg-white rounded-2xl p-4 shadow-xs border border-slate-100 hover:-translate-y-0.5 transition">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-xs font-bold text-slate-700">Target Pertumbuhan</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-brand-blue">Klikin.id</span>
+                                </div>
+                                <div class="py-2 text-center">
+                                    <p class="text-xs text-slate-400">Fokus Utama</p>
+                                    <p class="text-lg font-extrabold text-brand-dark mt-0.5">Brand + Penjualan</p>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-100 text-center">
+                                    <div>
+                                        <span class="inline-block w-2 h-2 rounded-full bg-brand-teal"></span>
+                                        <p class="text-[10px] text-slate-400">Konten</p>
+                                        <p class="text-xs font-bold text-slate-700">Reels/Feed</p>
+                                    </div>
+                                    <div>
+                                        <span class="inline-block w-2 h-2 rounded-full bg-brand-blue"></span>
+                                        <p class="text-[10px] text-slate-400">Iklan</p>
+                                        <p class="text-xs font-bold text-slate-700">DM / WA</p>
+                                    </div>
+                                    <div>
+                                        <span class="inline-block w-2 h-2 rounded-full bg-brand-orange"></span>
+                                        <p class="text-[10px] text-slate-400">Laporan</p>
+                                        <p class="text-xs font-bold text-slate-700">Rutin</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kartu Biru Tengah -->
+                            <div class="col-span-6 bg-gradient-to-br from-brand-blue to-blue-700 text-white rounded-2xl p-4 shadow-md shadow-blue-600/20 hover:-translate-y-0.5 transition">
+                                <div class="border-l-2 border-white/60 pl-3">
+                                    <p class="text-xs text-blue-100 font-medium">Mulai Dari</p>
+                                    <p class="text-xl sm:text-2xl font-extrabold mt-0.5">Rp 1,5 Jt</p>
+                                    <p class="text-[11px] text-blue-100 mt-1">Paket Basic / bulan</p>
+                                </div>
+                            </div>
+
+                            <!-- Kartu Highlight Paket -->
+                            <div class="col-span-6 bg-white rounded-2xl p-4 shadow-xs border border-slate-100 hover:-translate-y-0.5 transition">
+                                <div class="flex justify-between text-xs py-0.5">
+                                    <span class="text-slate-400">Paket Basic</span>
+                                    <span class="font-bold text-slate-700">8 Konten</span>
+                                </div>
+                                <div class="flex justify-between text-xs py-0.5">
+                                    <span class="text-slate-400">Intermediate</span>
+                                    <span class="font-bold text-brand-blue">12 Konten</span>
+                                </div>
+                                <div class="flex justify-between text-xs py-0.5">
+                                    <span class="text-slate-400">Advanced</span>
+                                    <span class="font-bold text-slate-700">16 Konten</span>
+                                </div>
+                                <button onclick="pilihPaket('Paket Intermediate', 'Rp 2.800.000 / bulan')" class="mt-2.5 w-full py-2 rounded-xl bg-brand-dark hover:bg-brand-orange text-white text-[11px] font-bold transition cursor-pointer">
+                                    Pilih Paket Populer
+                                </button>
+                            </div>
+
+                            <!-- Grafik Tren -->
+                            <div class="col-span-12 bg-white rounded-2xl p-4 shadow-xs border border-slate-100">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div>
+                                        <p class="text-[11px] text-slate-400">Alur Hasil Digital Marketing</p>
+                                        <p class="text-base font-extrabold text-brand-dark">Riset → Konten → Iklan → Leads</p>
+                                    </div>
+                                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">@klikin.id</span>
+                                </div>
+                                <svg viewBox="0 0 360 65" class="w-full h-14 overflow-visible">
+                                    <polyline fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                                        points="5,52 65,36 115,44 175,26 235,32 295,14 355,8" />
+                                    <circle cx="295" cy="14" r="4.5" fill="#F97316" />
+                                </svg>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Strip Sektor UMKM -->
+            <div class="mt-14 pt-8 border-t border-slate-200/70 text-center">
+                <p class="text-xs sm:text-sm font-medium text-slate-500">
+                    Dirancang khusus untuk pertumbuhan <strong class="text-slate-800">UMKM & Brand Lokal</strong> di Kabupaten
+                </p>
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-slate-400 font-bold text-sm">
+                    <span>Kuliner Lokal</span>
+                    <span>•</span>
+                    <span>Fashion & Thrift</span>
+                    <span>•</span>
+                    <span>Skincare & Beauty</span>
+                    <span>•</span>
+                    <span>Jasa & Toko Lokal</span>
+                    <span>•</span>
+                    <span>F&B / Coffee Shop</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TENTANG KAMI, VISI & MISI -->
+    <section id="tentang" class="py-16 lg:py-20 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 bg-white rounded-3xl p-8 border border-slate-200/80 shadow-xs hover:border-brand-blue/30 transition">
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-blue">Tentang Kami</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-dark">
+                        Partner Tumbuh Brand Lokal
+                    </h2>
+                    <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Kami membantu UMKM & brand lokal membangun brand yang kuat dan meningkatkan penjualan melalui konten kreatif, riset tren, serta iklan digital yang tepat sasaran.
+                    </p>
+                </div>
+
+                <div id="visi-misi" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-xs hover:border-brand-blue/30 transition">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue font-extrabold flex items-center justify-center mb-4">
+                            V
+                        </div>
+                        <h3 class="text-lg font-extrabold text-brand-dark mb-2">Visi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Memajukan UMKM di Kabupaten dengan solusi digital marketing yang efektif, efisien, dan tepat sasaran.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-xs hover:border-brand-orange/40 transition">
+                        <div class="w-10 h-10 rounded-xl bg-orange-50 text-brand-orange font-extrabold flex items-center justify-center mb-4">
+                            M
+                        </div>
+                        <h3 class="text-lg font-extrabold text-brand-dark mb-2">Misi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Membantu UMKM meningkatkan brand awareness, penjualan, dan keterlibatan pelanggan melalui konten dan iklan digital.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ALUR KERJA (HOW WE WORK) -->
+    <section id="alur-kerja" class="py-16 lg:py-20 bg-white border-t border-slate-200/70 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-blue">Alur Kerja</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-dark">
+                    4 Langkah Praktis Mulai Bersama Klikin.id
+                </h2>
+                <p class="mt-2 text-sm text-slate-500">Proses transparan dari riset awal hingga laporan hasil kampanye.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-3xl bg-[#F8FAFC] border border-slate-200/80 hover:-translate-y-1 transition">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-brand-blue text-white">01</span>
+                    <h3 class="mt-4 text-base font-extrabold text-brand-dark">Audit & Riset Tren</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Menganalisis akun Instagram saat ini, target audiens lokal, serta tren konten yang relevan dengan niche bisnis Anda.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-[#F8FAFC] border border-slate-200/80 hover:-translate-y-1 transition">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-brand-blue text-white">02</span>
+                    <h3 class="mt-4 text-base font-extrabold text-brand-dark">Content Plan & Ide</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Menyusun jadwal posting bulanan, konsep video Reels, desain Feed, serta CTA Story yang mengarah ke DM/WhatsApp.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-[#F8FAFC] border border-slate-200/80 hover:-translate-y-1 transition">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-brand-blue text-white">03</span>
+                    <h3 class="mt-4 text-base font-extrabold text-brand-dark">Produksi & Revisi</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Proses editing konten dan desain visual. Anda dapat meninjau dan mengajukan revisi sesuai kuota paket sebelum tayang.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-[#F8FAFC] border border-slate-200/80 hover:-translate-y-1 transition">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-brand-orange text-white">04</span>
+                    <h3 class="mt-4 text-base font-extrabold text-brand-dark">Iklan & Laporan</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Menjalankan iklan tertarget (Awareness/DM/Traffic WA) dan mengirimkan laporan performa yang mudah dipahami.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ETALASE CONTOH KARYA (PORTFOLIO SHOWCASE) -->
+    <section id="portofolio" class="py-16 lg:py-20 bg-[#F4F6F9] border-t border-slate-200/70 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-blue">Contoh Format Konten</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-dark">
+                        Fokus pada Konten yang Mengundang Klik
+                    </h2>
+                </div>
+                <a href="https://instagram.com/klikin.id" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-brand-blue hover:underline">
+                    Lihat Update di @klikin.id →
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:-translate-y-1 transition">
+                    <div class="aspect-[9/12] rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 p-5 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-between text-xs text-slate-300">
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 font-semibold">Reels 9:16</span>
+                            <span>Hook 3 Detik Pertama</span>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-brand-orange font-bold">Contoh Konsep Kuliner</p>
+                            <p class="text-lg font-extrabold mt-1 leading-snug">"Warga Kabupaten Wajib Tau Spot Makan Ini..."</p>
+                            <p class="text-xs text-slate-300 mt-2">Struktur: Hook visual → Review jujur → Promo khusus via DM/WA.</p>
+                        </div>
+                    </div>
+                    <h3 class="mt-4 text-base font-extrabold text-brand-dark">Short-Form Reels</h3>
+                    <p class="text-xs text-slate-500 mt-1">Dirancang mengikuti ritme algoritma agar menjangkau audiens baru di sekitar lokasi usaha.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:-translate-y-1 transition">
+                    <div class="aspect-[9/12] rounded-2xl bg-gradient-to-br from-brand-blue to-blue-800 p-5 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-between text-xs text-blue-100">
+                            <span class="px-2.5 py-1 rounded-full bg-white/15 font-semibold">Carousel Feed</span>
+                            <span>Slide 1 — Cover</span>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">Contoh Konsep Skincare / Jasa</p>
+                            <p class="text-lg font-extrabold mt-1 leading-snug">"3 Kesalahan yang Bikin Hasil Nggak Maksimal"</p>
+                            <p class="text-xs text-blue-100 mt-2">Struktur: Masalah audiens → Edukasi solusi → Soft-selling produk.</p>
+                        </div>
+                    </div>
+                    <h3 class="mt-4 text-base font-extrabold text-brand-dark">Carousel Edukasi & Katalog</h3>
+                    <p class="text-xs text-slate-500 mt-1">Membangun kredibilitas brand dan meningkatkan interaksi (save & share) calon pembeli.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs hover:-translate-y-1 transition">
+                    <div class="aspect-[9/12] rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 p-5 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-between text-xs text-orange-100">
+                            <span class="px-2.5 py-1 rounded-full bg-white/15 font-semibold">Story + Ads CTA</span>
+                            <span>Konversi Langsung</span>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-white/90 font-bold">Direct Response</p>
+                            <p class="text-lg font-extrabold mt-1 leading-snug">"Promo Terbatas Minggu Ini — Klik Tombol WA di Bawah!"</p>
+                            <p class="text-xs text-orange-100 mt-2">Struktur: Penawaran jelas → Urgensi → Tombol langsung ke WhatsApp.</p>
+                        </div>
+                    </div>
+                    <h3 class="mt-4 text-base font-extrabold text-brand-dark">Story & Iklan Tertarget</h3>
+                    <p class="text-xs text-slate-500 mt-1">Mengubah penonton konten menjadi chat masuk (leads) ke DM Instagram atau WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. KATALOG PAKET LAYANAN -->
+    <section id="paket" class="py-16 lg:py-24 bg-white border-t border-slate-200/70 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-blue">Katalog Paket Layanan Digital Marketing Klikin.id</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-dark">
+                    Paket Layanan Sesuai Kebutuhan Bisnis
+                </h2>
+                <p class="mt-3 text-sm sm:text-base text-slate-500">
+                    Pilih paket yang paling sesuai dengan tahap pertumbuhan UMKM Anda saat ini.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+
+                <!-- PAKET BASIC -->
+                <div class="bg-[#F8FAFC] rounded-3xl p-7 border border-slate-200/80 flex flex-col justify-between hover:-translate-y-1 transition">
+                    <div>
+                        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-700 border border-slate-200">
+                            Paket Basic
+                        </span>
+                        <h3 class="mt-4 text-xl font-extrabold text-brand-dark">Mulai Digital Marketing</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Paket ini ditujukan untuk UMKM yang ingin memulai pemasaran digital dengan konten yang sederhana namun efektif. Paket ini mencakup pembuatan konten dasar dan pengelolaan iklan minimal untuk mulai meningkatkan visibilitas bisnis.
+                        </p>
+
+                        <div class="mt-4 p-3.5 rounded-2xl bg-white border border-slate-200/70">
+                            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400">Cocok untuk</p>
+                            <p class="text-xs font-semibold text-slate-700 mt-1">UMKM baru go digital, baru coba Instagram & iklan.</p>
+                        </div>
+
+                        <div class="mt-6 pb-5 border-b border-slate-200/80">
+                            <p class="text-3xl font-extrabold text-brand-dark">Rp 1.500.000 <span class="text-sm font-medium text-slate-500">/ bulan</span></p>
+                            <p class="text-xs text-slate-500 mt-1">⏱ Estimasi kerja: ± 3–4 jam/minggu</p>
+                        </div>
+
+                        <div class="mt-5">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Layanan</p>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li>• 8 Konten Instagram / bulan — Fokus Reels + Feed sederhana</li>
+                                <li>• 8 Story Instagram / bulan — Repost + CTA (DM / WA)</li>
+                                <li>• Pengelolaan Iklan Dasar — Objective: Awareness / DM</li>
+                                <li>• Budget iklan mulai Rp 500.000 (di luar paket)</li>
+                                <li>• Targeting dasar — Lokasi + minat</li>
+                                <li>• 1 Laporan performa bulanan (simple & jelas)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button onclick="pilihPaket('Paket Basic', 'Rp 1.500.000 / bulan')" class="mt-8 w-full py-3.5 rounded-full bg-white hover:bg-brand-dark hover:text-white text-brand-dark border border-slate-300 font-bold text-sm transition cursor-pointer">
+                        Pilih Paket Basic
+                    </button>
+                </div>
+
+                <!-- PAKET INTERMEDIATE -->
+                <div class="bg-white rounded-3xl p-7 border-2 border-brand-blue shadow-xl shadow-blue-600/10 flex flex-col justify-between hover:-translate-y-1 transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-brand-blue">
+                                Paket Intermediate
+                            </span>
+                            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-orange-50 text-brand-orange">
+                                Paling Diminati
+                            </span>
+                        </div>
+
+                        <h3 class="mt-4 text-xl font-extrabold text-brand-dark">Naikkan Engagement & Leads</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Paket ini cocok untuk UMKM yang ingin meningkatkan keterlibatan dengan audiens lebih banyak dan mengoptimalkan iklan. Paket ini mencakup 2 kali seminggu pembuatan konten dan lebih banyak variasi iklan.
+                        </p>
+
+                        <div class="mt-4 p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/70">
+                            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400">Cocok untuk</p>
+                            <p class="text-xs font-semibold text-slate-700 mt-1">UMKM yang sudah posting rutin & mau mulai dapet leads.</p>
+                        </div>
+
+                        <div class="mt-6 pb-5 border-b border-slate-200/80">
+                            <p class="text-3xl font-extrabold text-brand-dark">Rp 2.800.000 <span class="text-sm font-medium text-slate-500">/ bulan</span></p>
+                            <p class="text-xs text-slate-500 mt-1">⏱ Estimasi kerja: ± 5 jam/minggu</p>
+                        </div>
+
+                        <div class="mt-5">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Layanan</p>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li>• 12 Konten Instagram / bulan — Dominan Reels (bisa batch production)</li>
+                                <li>• 12 Story Instagram / bulan — Edukasi + promo ringan</li>
+                                <li>• Pengelolaan Iklan Menengah — Awareness + DM / Traffic WA</li>
+                                <li>• Budget iklan mulai Rp 1.000.000 (di luar paket)</li>
+                                <li>• Targeting lanjutan — Demografi + minat spesifik</li>
+                                <li>• 1 Revisi konten / bulan</li>
+                                <li>• 1 Laporan performa mingguan (ringkas)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button onclick="pilihPaket('Paket Intermediate', 'Rp 2.800.000 / bulan')" class="mt-8 w-full py-3.5 rounded-full bg-brand-blue hover:bg-brand-blueDark text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer">
+                        Pilih Paket Intermediate
+                    </button>
+                </div>
+
+                <!-- PAKET ADVANCED -->
+                <div class="bg-[#F8FAFC] rounded-3xl p-7 border border-slate-200/80 flex flex-col justify-between hover:-translate-y-1 transition">
+                    <div>
+                        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-white text-slate-700 border border-slate-200">
+                            Paket Advanced
+                        </span>
+                        <h3 class="mt-4 text-xl font-extrabold text-brand-dark">Scale-up Maksimal</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Paket ini dirancang untuk UMKM yang ingin menjalankan strategi digital marketing secara maksimal dengan konten dan iklan yang optimal. Cocok untuk bisnis yang sudah memiliki audiens dan ingin scale-up.
+                        </p>
+
+                        <div class="mt-4 p-3.5 rounded-2xl bg-white border border-slate-200/70">
+                            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400">Cocok untuk</p>
+                            <p class="text-xs font-semibold text-slate-700 mt-1">UMKM yang sudah jalan & mau scale penjualan.</p>
+                        </div>
+
+                        <div class="mt-6 pb-5 border-b border-slate-200/80">
+                            <p class="text-3xl font-extrabold text-brand-dark">Rp 3.950.000 <span class="text-sm font-medium text-slate-500">/ bulan</span></p>
+                            <p class="text-xs text-slate-500 mt-1">⏱ Estimasi kerja: ± 6–7 jam/minggu</p>
+                        </div>
+
+                        <div class="mt-5">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Layanan</p>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li>• 16 Konten Instagram / bulan — Reels dominan + carousel edukasi</li>
+                                <li>• 16 Story Instagram / bulan</li>
+                                <li>• Pengelolaan Iklan Lanjutan — A/B testing ringan (2 materi)</li>
+                                <li>• Budget iklan mulai Rp 1.500.000 (di luar paket)</li>
+                                <li>• Audience targeting berbasis performa</li>
+                                <li>• 2 Revisi konten / bulan</li>
+                                <li>• Laporan mingguan + konsultasi strategi 1x/bulan</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button onclick="pilihPaket('Paket Advanced', 'Rp 3.950.000 / bulan')" class="mt-8 w-full py-3.5 rounded-full bg-white hover:bg-brand-dark hover:text-white text-brand-dark border border-slate-300 font-bold text-sm transition cursor-pointer">
+                        Pilih Paket Advanced
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="py-16 lg:py-20 bg-[#F4F6F9] border-t border-slate-200/70">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 reveal">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-blue">FAQ</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-dark">
+                    Pertanyaan yang Sering Diajukan
+                </h2>
+            </div>
+
+            <div id="faq-container" class="space-y-3"></div>
+        </div>
+    </section>
+
+    <!-- 8. HUBUNGI KAMI -->
+    <section id="hubungi-kami" class="py-16 lg:py-20 bg-[#F4F6F9] border-t border-slate-200/70 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark">
+                    Hubungi Kami
+                </h2>
+                <p class="mt-2 text-sm text-slate-500">
+                    Pilih jalur komunikasi paling nyaman untuk diskusi paket, jadwal produksi, atau konsultasi awal.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Kartu WhatsApp -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-brand-dark">WhatsApp</h3>
+                        <p id="contact-wa-display" class="mt-3 text-base font-medium text-slate-600">081334185032</p>
+                    </div>
+                    <button onclick="chatWhatsApp('Halo Klikin.id, saya ingin konsultasi seputar paket digital marketing.')" class="mt-6 w-fit px-6 py-3 rounded-2xl bg-[#4DA3FF] hover:bg-brand-blue text-white font-bold text-sm transition cursor-pointer">
+                        Klik untuk chat
+                    </button>
+                </div>
+
+                <!-- Kartu Instagram -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-brand-dark">Instagram</h3>
+                        <p id="contact-ig-display" class="mt-3 text-base font-medium text-slate-600">@klikin.id</p>
+                    </div>
+                    <a id="contact-ig-link" href="https://instagram.com/klikin.id" target="_blank" rel="noopener noreferrer" class="mt-6 inline-block w-fit px-6 py-3 rounded-2xl bg-[#4DA3FF] hover:bg-brand-blue text-white font-bold text-sm transition">
+                        Buka Instagram
+                    </a>
+                </div>
+
+                <!-- Kartu Email -->
+                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-brand-dark">Email</h3>
+                        <p id="contact-email-display" class="mt-3 text-base font-medium text-slate-600 break-all">klikin.digital@gmail.com</p>
+                    </div>
+                    <button onclick="kirimEmail()" class="mt-6 w-fit px-6 py-3 rounded-2xl bg-[#4DA3FF] hover:bg-brand-blue text-white font-bold text-sm transition cursor-pointer">
+                        Kirim Email
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="font-extrabold text-xl text-brand-dark">Klikin<span class="text-brand-orange">.id</span></span>
+                <p class="text-xs text-slate-500 mt-0.5">Turn Clicks into Profit — Digital Marketing UMKM & Brand Lokal</p>
+            </div>
+            <div class="flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="#tentang" class="hover:text-brand-blue">Tentang Kami</a>
+                <a href="#paket" class="hover:text-brand-blue">Paket</a>
+                <a href="#faq" class="hover:text-brand-blue">FAQ</a>
+                <a href="#hubungi-kami" class="hover:text-brand-blue">Kontak</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <button onclick="chatWhatsApp('Halo Klikin.id, saya ingin konsultasi seputar layanan digital marketing.')" aria-label="Chat WhatsApp" class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white px-4 py-3 rounded-full shadow-lg shadow-green-600/30 font-bold text-sm transition transform hover:scale-105 cursor-pointer">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span class="hidden sm:inline">Tanya Admin</span>
+    </button>
+
+    <!-- Scripts Terpisah -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
